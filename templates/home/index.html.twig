@@ -1,0 +1,42 @@
+{% extends "base.html.twig" %}
+
+{% block title %}
+	"Welcome to my home page"
+{% endblock %}
+
+{% block body %}
+	<div class="example-wrapper">
+		<h1>Hello Larissa! ✅</h1>
+
+		<p>
+			<a href="{{path('recipe.create')}}" class="btn btn-primary btn-sm">New recipes</a>
+		</p>
+
+		These are the different recipe that we have  :
+
+		<table class="table">
+			<thead>
+				<tr>
+					<th>Titre</th>
+					<th>Action</th>
+				</tr>
+			</thead>
+			<tbody>
+				{% for recipe in recipes %}
+					<tr>
+						<td>
+							<a href="{{path('recipe.show',{id:recipe.id,slug:recipe.slug})}}">{{ recipe.title }}</a>
+
+						</td>
+						<td>
+
+							<a href="{{path('recipe.edit',{id:recipe.id})}}" class="btn btn-primary btn-sm">Editer</a>
+
+						</td>
+					</tr>
+				</tbody>
+			{% endfor %}
+		</table>
+
+		
+{% endblock %}

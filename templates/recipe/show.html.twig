@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}" Recette: " ~ recipe.title
+{% endblock %}
+
+{% block body %}
+	<style>
+		.example-wrapper {
+			margin: 1em auto;
+			max-width: 800px;
+			width: 95%;
+			font: 18px / 1.5 sans-serif;
+		}
+		.example-wrapper code {
+			background: #F5F5F5;
+			padding: 2px 6px;
+		}
+	</style>
+
+	<div class="example-wrapper">
+		<h1>Welcome to the page recipes
+		</h1>
+
+		There is recipice that we have:
+		<table class="table">
+			<thead>
+				<tr>
+					<th>#</th>
+					<th>Titre</th>
+					<th>Slug</th>
+					<th>Content</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<th scope="row">{{ recipe.id }}</th>
+					<td>{{ recipe.title }}</td>
+					<td>{{ recipe.slug }}</td>
+					<td>@{{ recipe.content | nl2br }}</td>
+				</tr>
+			</tbody>
+		</table>
+
+	</div>
+{% endblock %}
